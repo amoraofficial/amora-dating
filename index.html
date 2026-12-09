@@ -1,1 +1,138 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMORA | Worldwide Dating</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fff8fa;color:#30202a}
+header{background:#50152f;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:29px;font-weight:bold;letter-spacing:2px}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{padding:65px 20px;text-align:center;background:linear-gradient(130deg,#54152f,#a43c67);color:white}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{font-size:17px;line-height:1.6}
+.btn{display:inline-block;background:#edb5c8;color:#48142c;padding:13px 25px;border:0;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:22px;cursor:pointer}
+.section{padding:35px 6%}
+.section h2{text-align:center;color:#641d3d;margin-bottom:12px}
+.intro{text-align:center;color:#755a67;margin-bottom:25px}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
+input,select{padding:12px;border:1px solid #e3c7d2;border-radius:9px;background:white;max-width:100%}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.profile{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 15px #e8d5dd}
+.photo{height:180px;background:linear-gradient(135deg,#f2d5df,#c47b99);display:flex;align-items:center;justify-content:center;font-size:65px}
+.details{padding:17px}
+.details h3{color:#681e40;margin-bottom:7px}
+.details p{font-size:14px;color:#755d69;margin:7px 0}
+.like{background:#8d2852;color:white;border:0;border-radius:20px;padding:10px 20px;margin-top:12px;cursor:pointer}
+.note{text-align:center;background:#fff0f5;padding:13px;margin-top:22px;font-size:13px;color:#704257}
+.join{background:#581832;color:white;text-align:center;padding:45px 20px}
+.join h2{margin-bottom:12px}
+.join input{display:block;width:100%;max-width:330px;margin:10px auto}
+footer{text-align:center;padding:25px;background:#321020;color:white;font-size:13px}
+@media(max-width:500px){.hero h1{font-size:29px}header{padding:16px 4%}nav a{margin-left:8px;font-size:12px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">AMORA ❤️</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#discover">Discover</a>
+<a href="#join">Join</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Love Has No Borders ❤️</h1>
+<p>Discover meaningful connections.<br>
+Meet singles from different countries.<br>
+Your love story could start anywhere.</p>
+<a class="btn" href="#join">Join AMORA</a>
+</section>
+
+<section class="section" id="discover">
+<h2>Discover People Around the World</h2>
+<p class="intro">Explore our fictional demonstration profiles.</p>
+
+<div class="filters">
+<input id="country" placeholder="Search country...">
+<select id="goal">
+<option value="">All relationship goals</option>
+<option>Serious relationship</option>
+<option>Friendship</option>
+<option>Marriage</option>
+</select>
+</div>
+
+<div class="profiles" id="profiles"></div>
+
+<div class="note">
+These are fictional demonstration profiles, not real members.
+</div>
+</section>
+
+<section class="join" id="join">
+<h2>Start Your Love Story</h2>
+<p>Create your AMORA membership interest request.</p>
+<form id="joinForm">
+<input id="name" placeholder="Your first name" required>
+<input id="email" type="email" placeholder="Your email address" required>
+<input id="yourCountry" placeholder="Your country" required>
+<button class="btn" type="submit">Register Interest ❤️</button>
+</form>
+<p id="message" style="margin-top:15px"></p>
+</section>
+
+<footer>
+<p>AMORA ❤️ Worldwide Dating</p>
+<p>Love, Friendship and Meaningful Connections.</p>
+<p>© 2026 AMORA. All rights reserved.</p>
+</footer>
+
+<script>
+const people=[
+{name:"Daniel",age:32,country:"United Kingdom",goal:"Serious relationship",emoji:"👨🏻"},
+{name:"Sophia",age:28,country:"Canada",goal:"Marriage",emoji:"👩🏻"},
+{name:"Michael",age:35,country:"United States",goal:"Serious relationship",emoji:"👨🏽"},
+{name:"Amara",age:27,country:"Uganda",goal:"Marriage",emoji:"👩🏾"},
+{name:"Lucas",age:30,country:"Germany",goal:"Friendship",emoji:"👨🏼"},
+{name:"Isabella",age:29,country:"Italy",goal:"Serious relationship",emoji:"👩🏼"}
+];
+
+function showProfiles(){
+const country=document.getElementById("country").value.toLowerCase();
+const goal=document.getElementById("goal").value;
+const results=people.filter(p=>
+p.country.toLowerCase().includes(country)&&
+(!goal||p.goal===goal)
+);
+document.getElementById("profiles").innerHTML=results.map((p,i)=>`
+<div class="profile">
+<div class="photo">${p.emoji}</div>
+<div class="details">
+<h3>${p.name}, ${p.age}</h3>
+<p>🌍 ${p.country}</p>
+<p>❤️ ${p.goal}</p>
+<button class="like" onclick="likeProfile('${p.name}')">♡ Like</button>
+</div>
+</div>`).join("")||"<p>No profiles found.</p>";
+}
+function likeProfile(name){
+alert("You liked the fictional demonstration profile of "+name+". Real matching will be added later.");
+}
+document.getElementById("country").addEventListener("input",showProfiles);
+document.getElementById("goal").addEventListener("change",showProfiles);
+document.getElementById("joinForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent="Thank you! The registration demonstration works. Real account registration will be added in a later stage.";
+this.reset();
+});
+showProfiles();
+</script>
+</body>
+</html>
+
