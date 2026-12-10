@@ -6,49 +6,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AMORA | Meet Your Match</title>
   <meta name="description" content="Discover meaningful connections with AMORA.">
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #170f20;
       color: white;
+      line-height: 1.5;
     }
+
     header {
-      padding: 22px;
+      padding: 24px 16px;
       text-align: center;
       border-bottom: 1px solid #49344e;
+      background: #1d1327;
     }
+
     .logo {
       color: #e5a7ed;
-      font-size: 35px;
+      font-size: 36px;
       font-weight: bold;
-      letter-spacing: 4px;
+      letter-spacing: 5px;
     }
-    .tagline { color: #cbb9d0; font-size: 13px; }
+
+    .tagline {
+      color: #cbb9d0;
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+
     main {
-      width: 92%;
-      max-width: 480px;
+      width: 94%;
+      max-width: 1100px;
       margin: 35px auto;
+      min-height: 65vh;
     }
+
     .card {
       background: #281b32;
       border: 1px solid #563c61;
       padding: 24px;
       border-radius: 17px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    h2 { color: #e5a7ed; }
-    input, textarea {
+
+    h2 {
+      color: #e5a7ed;
+    }
+
+    h3 {
+      color: #f0d6f4;
+    }
+
+    #authSection,
+    #profileSection {
+      max-width: 500px;
+      margin: 25px auto;
+    }
+
+    input,
+    textarea {
       width: 100%;
       padding: 13px;
       margin: 8px 0 15px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid #70547a;
       background: #190f21;
       color: white;
       font-size: 15px;
+      outline: none;
     }
+
+    input:focus,
+    textarea:focus {
+      border-color: #e5a7ed;
+    }
+
     button {
       width: 100%;
       padding: 14px;
@@ -59,29 +97,237 @@
       border-radius: 9px;
       cursor: pointer;
       margin-top: 8px;
+      font-size: 15px;
+      transition: 0.2s;
     }
+
+    button:hover {
+      background: #e5a7ed;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     button.secondary {
       background: transparent;
       color: #e5a7ed;
       border: 1px solid #c27bd0;
     }
-    .hidden { display: none; }
+
+    .hidden {
+      display: none !important;
+    }
+
     .message {
-      padding: 12px;
+      padding: 13px;
       background: #392744;
-      border-radius: 8px;
+      border-radius: 9px;
       margin-top: 15px;
       overflow-wrap: anywhere;
+      color: #f5e7f7;
     }
-    label { color: #e5c8ed; font-size: 14px; }
+
+    label {
+      color: #e5c8ed;
+      font-size: 14px;
+    }
+
     footer {
       text-align: center;
-      padding: 25px;
+      padding: 28px 15px;
       color: #bdaabe;
       font-size: 12px;
+      border-top: 1px solid #49344e;
+    }
+
+    /* DISCOVER MEMBERS */
+
+    #discoverySection {
+      width: 100%;
+      padding: 28px;
+      background: #21152b;
+      border: 1px solid #704b7c;
+      border-radius: 20px;
+    }
+
+    .discovery-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .discovery-heading h2 {
+      font-size: 30px;
+      margin-bottom: 5px;
+    }
+
+    .discovery-heading p {
+      color: #cbb9d0;
+    }
+
+    .search-panel {
+      background: #2b1c35;
+      border: 1px solid #563c61;
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+    }
+
+    .search-panel h3 {
+      margin-top: 0;
+    }
+
+    .age-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    #memberList {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .member-card {
+      background: #32213d;
+      border: 1px solid #795687;
+      border-radius: 17px;
+      padding: 20px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: #e5a7ed;
+    }
+
+    .member-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c27bd0, #704b91);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      font-weight: bold;
+      margin: 0 auto 15px;
+      border: 3px solid #e5a7ed;
+    }
+
+    .member-card h3 {
+      text-align: center;
+      color: #e5a7ed;
+      font-size: 20px;
+      margin: 8px 0;
+    }
+
+    .member-age {
+      text-align: center;
+      color: #d5b8df;
+      font-size: 14px;
+    }
+
+    .member-location {
+      text-align: center;
+      color: #f0d6f4;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+
+    .member-bio {
+      color: #d7c9dc;
+      font-size: 14px;
+      line-height: 1.6;
+      border-top: 1px solid #63466f;
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    .member-tag {
+      display: inline-block;
+      background: #493151;
+      color: #e5a7ed;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+
+    .discovery-actions {
+      max-width: 350px;
+      margin: 30px auto 0;
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #d8c5df;
+      padding: 25px 10px;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 850px) {
+      #memberList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 550px) {
+      main {
+        width: 94%;
+        margin: 20px auto;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      #discoverySection {
+        padding: 16px;
+      }
+
+      #memberList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .member-card {
+        padding: 13px;
+      }
+
+      .member-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+      }
+
+      .member-card h3 {
+        font-size: 16px;
+      }
+
+      .member-bio {
+        font-size: 12px;
+      }
+
+      .discovery-heading h2 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 340px) {
+      #memberList {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
 
 <header>
@@ -90,13 +336,19 @@
 </header>
 
 <main>
+
+  <!-- WELCOME -->
+
   <section class="card">
     <h2>Welcome to AMORA ❤️</h2>
     <p>Discover meaningful connections and meet people from around the world.</p>
     <p>For adults aged 18 and above.</p>
   </section>
 
+  <!-- REGISTRATION AND LOGIN -->
+
   <section class="card" id="authSection">
+
     <h2>Create your account</h2>
 
     <form id="signupForm">
@@ -118,6 +370,7 @@
     <hr style="border-color:#563c61;margin:25px 0">
 
     <h2>Already a member?</h2>
+
     <form id="loginForm">
       <label>Email address</label>
       <input id="loginEmail" type="email" required
@@ -131,21 +384,27 @@
     </form>
 
     <div id="authMessage" class="message hidden"></div>
+
   </section>
 
+  <!-- MEMBER PROFILE -->
+
   <section class="card hidden" id="profileSection">
-    <h2>Welcome to your AMORA account!</h2>
+
+    <h2>Welcome to your AMORA account! ❤️</h2>
+
     <p id="memberEmail"></p>
 
     <h3>Your Member Profile</h3>
 
     <form id="profileForm">
+
       <label>Display name</label>
       <input id="profileName" maxlength="60" required>
 
       <label>Age (18+)</label>
-      <input id="profileAge" type="number" min="18"
-        max="120" required>
+      <input id="profileAge" type="number"
+        min="18" max="120" required>
 
       <label>Country or location</label>
       <input id="profileLocation" maxlength="100"
@@ -156,56 +415,85 @@
         placeholder="Tell other members about yourself"></textarea>
 
       <button type="submit">Save My Profile</button>
+
     </form>
 
     <div id="profileMessage" class="message hidden"></div>
 
-   <button id="openDiscovery">
-  Discover Members ❤️
-</button>
+    <button id="openDiscovery">
+      Discover Members ❤️
+    </button>
+
     <button class="secondary" id="logoutButton">
       Logout
     </button>
+
   </section>
-  
-<section class="card hidden" id="discoverySection">
-  <h2>Discover Members ❤️</h2>
-  <p>Meet interesting people from around the world.</p>
 
-  <input
-    id="memberSearch"
-    type="text"
-    placeholder="Search by name or country"
-  >
+  <!-- DISCOVER MEMBERS -->
 
-  <div style="display:flex;gap:10px;">
-    <input
-      id="minAge"
-      type="number"
-      min="18"
-      placeholder="Minimum age"
-    >
-    <input
-      id="maxAge"
-      type="number"
-      min="18"
-      placeholder="Maximum age"
-    >
-  </div>
+  <section class="hidden" id="discoverySection">
 
-  <button id="searchMembers">
-    Search Members
-  </button>
+    <div class="discovery-heading">
+      <h2>Discover Members ❤️</h2>
+      <p>Meet interesting people from around the world.</p>
+    </div>
 
-  <div id="memberList"></div>
+    <!-- SEARCH AND FILTERS -->
 
-  <div id="discoveryMessage" class="message hidden"></div>
+    <div class="search-panel">
 
-<button class="secondary" id="backToProfile">
-  Back to My Profile
-</button>
+      <h3>Find Your Match</h3>
 
-</section>
+      <label>Search by name or country</label>
+
+      <input
+        id="memberSearch"
+        type="search"
+        placeholder="Search members..."
+      >
+
+      <label>Filter by age</label>
+
+      <div class="age-filters">
+
+        <input
+          id="minAge"
+          type="number"
+          min="18"
+          max="120"
+          placeholder="Minimum age"
+        >
+
+        <input
+          id="maxAge"
+          type="number"
+          min="18"
+          max="120"
+          placeholder="Maximum age"
+        >
+
+      </div>
+
+      <button id="searchMembers">
+        Search Members
+      </button>
+
+    </div>
+
+    <!-- MEMBER CARDS -->
+
+    <div id="memberList"></div>
+
+    <div id="discoveryMessage" class="message hidden"></div>
+
+    <div class="discovery-actions">
+      <button class="secondary" id="backToProfile">
+        ← Back to My Profile
+      </button>
+    </div>
+
+  </section>
 
 </main>
 
@@ -214,15 +502,21 @@
   <p>Connect respectfully. Stay safe. Be yourself.</p>
 </footer>
 
+<!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
 /* =================================
-   AMORA SUPABASE CONFIGURATION
+   SUPABASE CONFIGURATION
 ================================= */
 
-const SUPABASE_URL = "https://ijpluzbktngurookrgfz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
+const SUPABASE_URL =
+  "https://ijpluzbktngurookrgfz.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -234,9 +528,28 @@ const supabaseClient = window.supabase.createClient(
 ================================= */
 
 const authSection = document.getElementById("authSection");
-const profileSection = document.getElementById("profileSection");
-const authMessage = document.getElementById("authMessage");
-const profileMessage = document.getElementById("profileMessage");
+
+const profileSection =
+  document.getElementById("profileSection");
+
+const discoverySection =
+  document.getElementById("discoverySection");
+
+const authMessage =
+  document.getElementById("authMessage");
+
+const profileMessage =
+  document.getElementById("profileMessage");
+
+const discoveryMessage =
+  document.getElementById("discoveryMessage");
+
+const memberList =
+  document.getElementById("memberList");
+
+/* =================================
+   MESSAGE FUNCTIONS
+================================= */
 
 function showMessage(element, message) {
   element.textContent = message;
@@ -248,16 +561,27 @@ function clearMessage(element) {
   element.classList.add("hidden");
 }
 
+/* =================================
+   NAVIGATION
+================================= */
+
 function showProfile(user) {
+
   authSection.classList.add("hidden");
+  discoverySection.classList.add("hidden");
+
   profileSection.classList.remove("hidden");
+
   document.getElementById("memberEmail").textContent =
     "Signed in as " + user.email;
 }
 
 function showAuth() {
+
   authSection.classList.remove("hidden");
   profileSection.classList.add("hidden");
+  discoverySection.classList.add("hidden");
+
 }
 
 /* =================================
@@ -266,37 +590,77 @@ function showAuth() {
 
 document.getElementById("signupForm")
 .addEventListener("submit", async function(event) {
+
   event.preventDefault();
   clearMessage(authMessage);
 
-  const name = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
+  const name =
+    document.getElementById("signupName").value.trim();
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { display_name: name },
-      emailRedirectTo: window.location.origin +
-        window.location.pathname
+  const email =
+    document.getElementById("signupEmail").value.trim();
+
+  const password =
+    document.getElementById("signupPassword").value;
+
+  const button = event.submitter;
+  button.disabled = true;
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+
+        email,
+        password,
+
+        options: {
+          data: {
+            display_name: name
+          },
+
+          emailRedirectTo:
+            window.location.origin +
+            window.location.pathname
+        }
+
+      });
+
+    if (error) {
+      showMessage(authMessage, error.message);
+      return;
     }
-  });
 
-  if (error) {
+    if (data.session) {
+
+      showProfile(data.user);
+
+      document.getElementById("profileName").value = name;
+
+      showMessage(
+        profileMessage,
+        "Account created successfully! Complete your profile."
+      );
+
+    } else {
+
+      showMessage(
+        authMessage,
+        "Account created! Please verify your email before logging in."
+      );
+
+    }
+
+  } catch (error) {
+
     showMessage(authMessage, error.message);
-    return;
+
+  } finally {
+
+    button.disabled = false;
+
   }
 
-  if (data.session) {
-    showProfile(data.user);
-    showMessage(profileMessage, "Account created successfully!");
-  } else {
-    showMessage(
-      authMessage,
-      "Account created! Please check your email to verify your account before logging in."
-    );
-  }
 });
 
 /* =================================
@@ -305,24 +669,48 @@ document.getElementById("signupForm")
 
 document.getElementById("loginForm")
 .addEventListener("submit", async function(event) {
+
   event.preventDefault();
   clearMessage(authMessage);
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  const email =
+    document.getElementById("loginEmail").value.trim();
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  const password =
+    document.getElementById("loginPassword").value;
 
-  if (error) {
+  const button = event.submitter;
+  button.disabled = true;
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+
+        email,
+        password
+
+      });
+
+    if (error) {
+      showMessage(authMessage, error.message);
+      return;
+    }
+
+    showProfile(data.user);
+
+    await loadProfile(data.user);
+
+  } catch (error) {
+
     showMessage(authMessage, error.message);
-    return;
+
+  } finally {
+
+    button.disabled = false;
+
   }
 
-  showProfile(data.user);
-  await loadProfile(data.user);
 });
 
 /* =================================
@@ -331,43 +719,84 @@ document.getElementById("loginForm")
 
 document.getElementById("profileForm")
 .addEventListener("submit", async function(event) {
+
   event.preventDefault();
   clearMessage(profileMessage);
 
-  const { data: { user } } =
-    await supabaseClient.auth.getUser();
+  const button = event.submitter;
+  button.disabled = true;
 
-  if (!user) {
-    showMessage(profileMessage, "Please log in again.");
-    return;
-  }
+  try {
 
-  const age = Number(document.getElementById("profileAge").value);
+    const { data: { user }, error: userError } =
+      await supabaseClient.auth.getUser();
 
-  if (!Number.isInteger(age) || age < 18 || age > 120) {
-    showMessage(profileMessage, "Members must be at least 18 years old.");
-    return;
-  }
+    if (userError || !user) {
 
-  const profile = {
-    id: user.id,
-    display_name: document.getElementById("profileName").value.trim(),
-    age,
-    location: document.getElementById("profileLocation").value.trim(),
-    bio: document.getElementById("profileBio").value.trim(),
-    updated_at: new Date().toISOString()
-  };
+      showMessage(profileMessage, "Please log in again.");
+      return;
 
-  const { error } = await supabaseClient
-    .from("amora_profiles")
-    .upsert(profile, { onConflict: "id" });
+    }
 
-  if (error) {
+    const age =
+      Number(document.getElementById("profileAge").value);
+
+    if (!Number.isInteger(age) || age < 18 || age > 120) {
+
+      showMessage(
+        profileMessage,
+        "Members must be at least 18 years old."
+      );
+
+      return;
+
+    }
+
+    const profile = {
+
+      id: user.id,
+
+      display_name:
+        document.getElementById("profileName").value.trim(),
+
+      age,
+
+      location:
+        document.getElementById("profileLocation").value.trim(),
+
+      bio:
+        document.getElementById("profileBio").value.trim(),
+
+      updated_at: new Date().toISOString()
+
+    };
+
+    const { error } = await supabaseClient
+      .from("amora_profiles")
+      .upsert(profile, { onConflict: "id" });
+
+    if (error) {
+
+      showMessage(profileMessage, error.message);
+      return;
+
+    }
+
+    showMessage(
+      profileMessage,
+      "Your AMORA profile has been saved successfully!"
+    );
+
+  } catch (error) {
+
     showMessage(profileMessage, error.message);
-    return;
+
+  } finally {
+
+    button.disabled = false;
+
   }
 
-  showMessage(profileMessage, "Your AMORA profile has been saved!");
 });
 
 /* =================================
@@ -375,18 +804,22 @@ document.getElementById("profileForm")
 ================================= */
 
 async function loadProfile(user) {
+
   const { data, error } = await supabaseClient
     .from("amora_profiles")
-    .select("*")
+    .select("display_name, age, location, bio")
     .eq("id", user.id)
     .maybeSingle();
 
   if (error) {
+
     showMessage(profileMessage, error.message);
     return;
+
   }
 
   if (data) {
+
     document.getElementById("profileName").value =
       data.display_name || "";
 
@@ -398,7 +831,9 @@ async function loadProfile(user) {
 
     document.getElementById("profileBio").value =
       data.bio || "";
+
   }
+
 }
 
 /* =================================
@@ -407,135 +842,330 @@ async function loadProfile(user) {
 
 document.getElementById("logoutButton")
 .addEventListener("click", async function() {
-  const { error } = await supabaseClient.auth.signOut();
 
-  if (error) {
+  const button = this;
+  button.disabled = true;
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.signOut();
+
+    if (error) {
+
+      showMessage(profileMessage, error.message);
+      return;
+
+    }
+
+    showAuth();
+
+    document.getElementById("profileForm").reset();
+
+    clearMessage(profileMessage);
+
+  } catch (error) {
+
     showMessage(profileMessage, error.message);
-    return;
+
+  } finally {
+
+    button.disabled = false;
+
   }
 
-  showAuth();
-  document.getElementById("profileForm").reset();
-  clearMessage(profileMessage);
 });
 
 /* =================================
-   RESTORE EXISTING LOGIN SESSION
+   RESTORE LOGIN SESSION
 ================================= */
 
 async function initializeAMORA() {
-  const { data, error } = await supabaseClient.auth.getSession();
 
-  if (error) {
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) {
+
+      showMessage(authMessage, error.message);
+      return;
+
+    }
+
+    if (data.session) {
+
+      showProfile(data.session.user);
+
+      await loadProfile(data.session.user);
+
+    }
+
+  } catch (error) {
+
     showMessage(authMessage, error.message);
-    return;
+
   }
 
-  if (data.session) {
-    showProfile(data.session.user);
-    await loadProfile(data.session.user);
-  }
 }
-
-initializeAMORA();
 
 /* =================================
    AMORA MEMBER DISCOVERY
 ================================= */
 
-const discoverySection =
-  document.getElementById("discoverySection");
-
-const memberList =
-  document.getElementById("memberList");
-
-const discoveryMessage =
-  document.getElementById("discoveryMessage");
-
 document.getElementById("openDiscovery")
 .addEventListener("click", async function() {
+
   profileSection.classList.add("hidden");
+
   discoverySection.classList.remove("hidden");
+
   await displayMembers();
+
 });
+
+/* =================================
+   RETURN TO PROFILE
+================================= */
 
 document.getElementById("backToProfile")
 .addEventListener("click", function() {
+
   discoverySection.classList.add("hidden");
+
   profileSection.classList.remove("hidden");
+
 });
 
+/* =================================
+   CREATE MEMBER INITIALS
+================================= */
+
+function getInitials(name) {
+
+  return (name || "AM")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(word => word.charAt(0).toUpperCase())
+    .join("");
+
+}
+
+/* =================================
+   DISPLAY MEMBER CARDS
+================================= */
+
 async function displayMembers() {
+
   memberList.replaceChildren();
-  clearMessage(discoveryMessage);
-
-  showMessage(discoveryMessage, "Loading AMORA members...");
-
-  const { data: { user }, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError || !user) {
-    showMessage(discoveryMessage, "Please log in first.");
-    return;
-  }
-
-  let query = supabaseClient
-    .from("amora_profiles")
-    .select("display_name, age, location, bio")
-    .neq("id", user.id)
-    .limit(100);
-
-  const minAge = document.getElementById("minAge").value;
-  const maxAge = document.getElementById("maxAge").value;
-
-  if (minAge !== "") query = query.gte("age", Number(minAge));
-  if (maxAge !== "") query = query.lte("age", Number(maxAge));
-
-  const { data, error } = await query;
 
   clearMessage(discoveryMessage);
 
-  if (error) {
-    showMessage(discoveryMessage, error.message);
-    return;
-  }
-
-  const searchTerm = document
-    .getElementById("memberSearch")
-    .value.trim().toLowerCase();
-
-  const members = (data || []).filter(member =>
-    (member.display_name || "").toLowerCase().includes(searchTerm) ||
-    (member.location || "").toLowerCase().includes(searchTerm)
+  showMessage(
+    discoveryMessage,
+    "Finding members for you..."
   );
 
-  if (members.length === 0) {
-    showMessage(discoveryMessage, "No other members found yet.");
+  const searchTerm =
+    document.getElementById("memberSearch")
+    .value.trim().toLowerCase();
+
+  const minAge =
+    document.getElementById("minAge").value;
+
+  const maxAge =
+    document.getElementById("maxAge").value;
+
+  if (
+    minAge !== "" &&
+    maxAge !== "" &&
+    Number(minAge) > Number(maxAge)
+  ) {
+
+    showMessage(
+      discoveryMessage,
+      "Minimum age cannot be greater than maximum age."
+    );
+
     return;
+
   }
 
-  members.forEach(member => {
-    const card = document.createElement("div");
-    card.className = "card";
+  if (
+    (minAge !== "" && Number(minAge) < 18) ||
+    (maxAge !== "" && Number(maxAge) < 18)
+  ) {
 
-    const name = document.createElement("h3");
-    name.textContent = member.display_name || "AMORA Member";
+    showMessage(
+      discoveryMessage,
+      "AMORA is for members aged 18 and above."
+    );
 
-    const age = document.createElement("p");
-    age.textContent = member.age ? "Age: " + member.age : "Age not provided";
+    return;
 
-    const location = document.createElement("p");
-    location.textContent = "Location: " + (member.location || "Not specified");
+  }
 
-    const bio = document.createElement("p");
-    bio.textContent = member.bio || "No biography added yet.";
+  try {
 
-    card.append(name, age, location, bio);
-    memberList.appendChild(card);
-  });
+    const { data: { user }, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+
+      showMessage(
+        discoveryMessage,
+        "Please log in to discover members."
+      );
+
+      return;
+
+    }
+
+    let query = supabaseClient
+      .from("amora_profiles")
+      .select("display_name, age, location, bio")
+      .neq("id", user.id)
+      .gte("age", 18)
+      .limit(100);
+
+    if (minAge !== "") {
+
+      query = query.gte("age", Number(minAge));
+
+    }
+
+    if (maxAge !== "") {
+
+      query = query.lte("age", Number(maxAge));
+
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+
+      showMessage(discoveryMessage, error.message);
+      return;
+
+    }
+
+    const members = (data || []).filter(member => {
+
+      const name =
+        (member.display_name || "").toLowerCase();
+
+      const location =
+        (member.location || "").toLowerCase();
+
+      return (
+        name.includes(searchTerm) ||
+        location.includes(searchTerm)
+      );
+
+    });
+
+    memberList.replaceChildren();
+
+    clearMessage(discoveryMessage);
+
+    if (members.length === 0) {
+
+      showMessage(
+        discoveryMessage,
+        "No other members found yet. Try changing your search or age filters."
+      );
+
+      return;
+
+    }
+
+    members.forEach(member => {
+
+      const card = document.createElement("article");
+
+      card.className = "member-card";
+
+      const avatar = document.createElement("div");
+
+      avatar.className = "member-avatar";
+
+      avatar.textContent =
+        getInitials(member.display_name);
+
+      const name = document.createElement("h3");
+
+      name.textContent =
+        member.display_name || "AMORA Member";
+
+      const age = document.createElement("p");
+
+      age.className = "member-age";
+
+      age.textContent =
+        member.age ? member.age + " years old" : "Age not provided";
+
+      const location = document.createElement("p");
+
+      location.className = "member-location";
+
+      location.textContent =
+        "📍 " + (member.location || "Location not specified");
+
+      const bio = document.createElement("p");
+
+      bio.className = "member-bio";
+
+      bio.textContent =
+        member.bio || "This member has not added a biography yet.";
+
+      const tag = document.createElement("span");
+
+      tag.className = "member-tag";
+
+      tag.textContent = "AMORA MEMBER";
+
+      card.append(
+        avatar,
+        name,
+        age,
+        location,
+        bio,
+        tag
+      );
+
+      memberList.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    memberList.replaceChildren();
+
+    showMessage(
+      discoveryMessage,
+      "Unable to load members: " + error.message
+    );
+
+  }
+
 }
+
+/* =================================
+   SEARCH MEMBERS
+================================= */
 
 document.getElementById("searchMembers")
 .addEventListener("click", displayMembers);
 
+/* =================================
+   START AMORA
+================================= */
+
+initializeAMORA();
+
 </script>
+
+</body>
+</html>
