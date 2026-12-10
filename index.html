@@ -2,251 +2,401 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMORA | Worldwide Dating</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#fff8fa;color:#30202a}
-header{background:#50152f;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:29px;font-weight:bold;letter-spacing:2px}
-nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
-.hero{padding:65px 20px;text-align:center;background:linear-gradient(130deg,#54152f,#a43c67);color:white}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero p{font-size:17px;line-height:1.6}
-.btn{display:inline-block;background:#edb5c8;color:#48142c;padding:13px 25px;border:0;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:22px;cursor:pointer}
-.section{padding:35px 6%}
-.section h2{text-align:center;color:#641d3d;margin-bottom:12px}
-.intro{text-align:center;color:#755a67;margin-bottom:25px}
-.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
-input,select{padding:12px;border:1px solid #e3c7d2;border-radius:9px;background:white;max-width:100%}
-.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.profile{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 15px #e8d5dd}
-.photo{height:180px;background:linear-gradient(135deg,#f2d5df,#c47b99);display:flex;align-items:center;justify-content:center;font-size:65px}
-.details{padding:17px}
-.details h3{color:#681e40;margin-bottom:7px}
-.details p{font-size:14px;color:#755d69;margin:7px 0}
-.like{background:#8d2852;color:white;border:0;border-radius:20px;padding:10px 20px;margin-top:12px;cursor:pointer}
-.note{text-align:center;background:#fff0f5;padding:13px;margin-top:22px;font-size:13px;color:#704257}
-.join{background:#581832;color:white;text-align:center;padding:45px 20px}
-.join h2{margin-bottom:12px}
-.join input{display:block;width:100%;max-width:330px;margin:10px auto}
-footer{text-align:center;padding:25px;background:#321020;color:white;font-size:13px}
-@media(max-width:500px){.hero h1{font-size:29px}header{padding:16px 4%}nav a{margin-left:8px;font-size:12px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMORA | Meet Your Match</title>
+  <meta name="description" content="Discover meaningful connections with AMORA.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #170f20;
+      color: white;
+    }
+    header {
+      padding: 22px;
+      text-align: center;
+      border-bottom: 1px solid #49344e;
+    }
+    .logo {
+      color: #e5a7ed;
+      font-size: 35px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+    .tagline { color: #cbb9d0; font-size: 13px; }
+    main {
+      width: 92%;
+      max-width: 480px;
+      margin: 35px auto;
+    }
+    .card {
+      background: #281b32;
+      border: 1px solid #563c61;
+      padding: 24px;
+      border-radius: 17px;
+      margin-bottom: 20px;
+    }
+    h2 { color: #e5a7ed; }
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 15px;
+      border-radius: 8px;
+      border: 1px solid #70547a;
+      background: #190f21;
+      color: white;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #c27bd0;
+      color: #190f21;
+      font-weight: bold;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button.secondary {
+      background: transparent;
+      color: #e5a7ed;
+      border: 1px solid #c27bd0;
+    }
+    .hidden { display: none; }
+    .message {
+      padding: 12px;
+      background: #392744;
+      border-radius: 8px;
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+    label { color: #e5c8ed; font-size: 14px; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #bdaabe;
+      font-size: 12px;
+    }
+  </style>
 </head>
 <body>
 
 <header>
-<div class="logo">AMORA ❤️</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#discover">Discover</a>
-<a href="#join">Join</a>
-</nav>
+  <div class="logo">AMORA</div>
+  <p class="tagline">Meet. Connect. Discover Love.</p>
 </header>
 
-<section class="hero" id="home">
-<h1>Love Has No Borders ❤️</h1>
-<p>Discover meaningful connections.<br>
-Meet singles from different countries.<br>
-Your love story could start anywhere.</p>
-<a class="btn" href="#join">Join AMORA</a>
-</section>
+<main>
+  <section class="card">
+    <h2>Welcome to AMORA ❤️</h2>
+    <p>Discover meaningful connections and meet people from around the world.</p>
+    <p>For adults aged 18 and above.</p>
+  </section>
 
-<section class="section" id="discover">
-<h2>Discover People Around the World</h2>
-<p class="intro">Explore our fictional demonstration profiles.</p>
+  <section class="card" id="authSection">
+    <h2>Create your account</h2>
 
-<div class="filters">
-<input id="country" placeholder="Search country...">
-<select id="goal">
-<option value="">All relationship goals</option>
-<option>Serious relationship</option>
-<option>Friendship</option>
-<option>Marriage</option>
-</select>
-</div>
+    <form id="signupForm">
+      <label>Your name</label>
+      <input id="signupName" type="text" required maxlength="60"
+        placeholder="Enter your name">
 
-<div class="profiles" id="profiles"></div>
+      <label>Email address</label>
+      <input id="signupEmail" type="email" required
+        placeholder="Enter your email">
 
-<div class="note">
-These are fictional demonstration profiles, not real members.
-</div>
-</section>
+      <label>Password</label>
+      <input id="signupPassword" type="password" required
+        minlength="8" placeholder="At least 8 characters">
 
-<section class="join" id="join">
-<h2>Start Your Love Story</h2>
-<p>Create your AMORA membership interest request.</p>
-<form id="joinForm">
-<input id="name" placeholder="Your first name" required>
-<input id="email" type="email" placeholder="Your email address" required>
-<input id="yourCountry" placeholder="Your country" required>
-<button class="btn" type="submit">Register Interest ❤️</button>
-</form>
-<p id="message" style="margin-top:15px"></p>
-</section>
+      <button type="submit">Create Free Account</button>
+    </form>
+
+    <hr style="border-color:#563c61;margin:25px 0">
+
+    <h2>Already a member?</h2>
+    <form id="loginForm">
+      <label>Email address</label>
+      <input id="loginEmail" type="email" required
+        placeholder="Your email">
+
+      <label>Password</label>
+      <input id="loginPassword" type="password" required
+        placeholder="Your password">
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div id="authMessage" class="message hidden"></div>
+  </section>
+
+  <section class="card hidden" id="profileSection">
+    <h2>Welcome to your AMORA account!</h2>
+    <p id="memberEmail"></p>
+
+    <h3>Your Member Profile</h3>
+
+    <form id="profileForm">
+      <label>Display name</label>
+      <input id="profileName" maxlength="60" required>
+
+      <label>Age (18+)</label>
+      <input id="profileAge" type="number" min="18"
+        max="120" required>
+
+      <label>Country or location</label>
+      <input id="profileLocation" maxlength="100"
+        placeholder="e.g. Uganda">
+
+      <label>About yourself</label>
+      <textarea id="profileBio" rows="4" maxlength="500"
+        placeholder="Tell other members about yourself"></textarea>
+
+      <button type="submit">Save My Profile</button>
+    </form>
+
+    <div id="profileMessage" class="message hidden"></div>
+
+    <button class="secondary" id="logoutButton">
+      Logout
+    </button>
+  </section>
+</main>
 
 <footer>
-<p>AMORA ❤️ Worldwide Dating</p>
-<p>Love, Friendship and Meaningful Connections.</p>
-<p>© 2026 AMORA. All rights reserved.</p>
+  AMORA © 2026. All rights reserved.
+  <p>Connect respectfully. Stay safe. Be yourself.</p>
 </footer>
 
-<script>
-
-// AMORA DISCOVERY SYSTEM
-
-// Virtual AI companion profiles
-const virtualProfiles = [
-  {
-    name:"Daniel",
-    age:32,
-    country:"United Kingdom",
-    goal:"Serious relationship",
-    emoji:"👨🏻",
-    type:"AI"
-  },
-  {
-    name:"Sophia",
-    age:28,
-    country:"Canada",
-    goal:"Marriage",
-    emoji:"👩🏻",
-    type:"AI"
-  },
-  {
-    name:"Michael",
-    age:35,
-    country:"United States",
-    goal:"Serious relationship",
-    emoji:"👨🏽",
-    type:"AI"
-  },
-  {
-    name:"Amara",
-    age:27,
-    country:"Uganda",
-    goal:"Marriage",
-    emoji:"👩🏾",
-    type:"AI"
-  },
-  {
-    name:"Lucas",
-    age:30,
-    country:"Germany",
-    goal:"Friendship",
-    emoji:"👨🏼",
-    type:"AI"
-  },
-  {
-    name:"Isabella",
-    age:29,
-    country:"Italy",
-    goal:"Serious relationship",
-    emoji:"👩🏼",
-    type:"AI"
-  }
-];
-
-// Actual registered members will be loaded from Supabase
-let realMembers = [];
-
-function showProfiles(){
-
-  const country =
-    document.getElementById("country").value.toLowerCase();
-
-  const goal =
-    document.getElementById("goal").value;
-
-  const allProfiles = [
-    ...realMembers,
-    ...virtualProfiles
-  ];
-
-  const results = allProfiles.filter(p =>
-    p.country.toLowerCase().includes(country) &&
-    (!goal || p.goal === goal)
-  );
-
-  document.getElementById("profiles").innerHTML =
-    results.map((p, index) => `
-      <div class="profile">
-        <div class="photo">${p.emoji || "👤"}</div>
-        <div class="details">
-          <h3>${p.name}, ${p.age}</h3>
-          <p>🌍 ${p.country}</p>
-          <p>❤️ ${p.goal}</p>
-          <p style="color:#8d2852;font-size:12px">
-            ${p.type === "AI"
-              ? "AI Companion"
-              : "Verified Member"}
-          </p>
-          <button class="like"
-            onclick="likeProfile(${index})">
-            ♡ View Connection
-          </button>
-        </div>
-      </div>
-    `).join("") || "<p>No profiles found.</p>";
-
-  window.amoraDisplayedProfiles = results;
-}
-
-function likeProfile(index){
-
-  const profile =
-    window.amoraDisplayedProfiles[index];
-
-  if(!profile) return;
-
-  if(profile.type === "AI"){
-    alert("This is an AI companion. AI conversations will be connected next.");
-  } else {
-    alert("Member profile selected. Real messaging will be connected through Supabase.")
-   }
-}
-    showProfiles();
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://ijpluzbktngurookrgfz.supabase.co/rest/v1/";
+/* =================================
+   AMORA SUPABASE CONFIGURATION
+================================= */
 
+const SUPABASE_URL = "https://ijpluzbktngurookrgfz.supabase.co/rest/v1/";
 const SUPABASE_KEY = "sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
 
 const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
-console.log("AMORA Supabase connected!");
-  document.body.insertAdjacentHTML(
-  "beforeend",
-  '<p id="amora-test">Testing Supabase...</p>'
-);
+/* =================================
+   PAGE ELEMENTS
+================================= */
 
-const status = document.getElementById("amora-test");
+const authSection = document.getElementById("authSection");
+const profileSection = document.getElementById("profileSection");
+const authMessage = document.getElementById("authMessage");
+const profileMessage = document.getElementById("profileMessage");
 
-supabaseClient.auth.getSession()
-.then(({ data, error }) => {
+function showMessage(element, message) {
+  element.textContent = message;
+  element.classList.remove("hidden");
+}
 
-    if (error) {
-        status.textContent =
-        "Error: " + error.message;
-    } else {
-        status.textContent =
-        "Supabase client initialized successfully!";
+function clearMessage(element) {
+  element.textContent = "";
+  element.classList.add("hidden");
+}
+
+function showProfile(user) {
+  authSection.classList.add("hidden");
+  profileSection.classList.remove("hidden");
+  document.getElementById("memberEmail").textContent =
+    "Signed in as " + user.email;
+}
+
+function showAuth() {
+  authSection.classList.remove("hidden");
+  profileSection.classList.add("hidden");
+}
+
+/* =================================
+   CREATE ACCOUNT
+================================= */
+
+document.getElementById("signupForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  clearMessage(authMessage);
+
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { display_name: name },
+      emailRedirectTo: window.location.origin +
+        window.location.pathname
     }
+  });
 
-})
-.catch(error => {
-    status.textContent =
-    "Connection error: " + error.message;
+  if (error) {
+    showMessage(authMessage, error.message);
+    return;
+  }
+
+  if (data.session) {
+    showProfile(data.user);
+    showMessage(profileMessage, "Account created successfully!");
+  } else {
+    showMessage(
+      authMessage,
+      "Account created! Please check your email to verify your account before logging in."
+    );
+  }
 });
+
+/* =================================
+   MEMBER LOGIN
+================================= */
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  clearMessage(authMessage);
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage(authMessage, error.message);
+    return;
+  }
+
+  showProfile(data.user);
+  await loadProfile(data.user);
+});
+
+/* =================================
+   SAVE MEMBER PROFILE
+================================= */
+
+document.getElementById("profileForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  clearMessage(profileMessage);
+
+  const { data: { user } } =
+    await supabaseClient.auth.getUser();
+
+  if (!user) {
+    showMessage(profileMessage, "Please log in again.");
+    return;
+  }
+
+  const age = Number(document.getElementById("profileAge").value);
+
+  if (!Number.isInteger(age) || age < 18 || age > 120) {
+    showMessage(profileMessage, "Members must be at least 18 years old.");
+    return;
+  }
+
+  const profile = {
+    id: user.id,
+    display_name: document.getElementById("profileName").value.trim(),
+    age,
+    location: document.getElementById("profileLocation").value.trim(),
+    bio: document.getElementById("profileBio").value.trim(),
+    updated_at: new Date().toISOString()
+  };
+
+  const { error } = await supabaseClient
+    .from("amora_profiles")
+    .upsert(profile, { onConflict: "id" });
+
+  if (error) {
+    showMessage(profileMessage, error.message);
+    return;
+  }
+
+  showMessage(profileMessage, "Your AMORA profile has been saved!");
+});
+
+/* =================================
+   LOAD EXISTING PROFILE
+================================= */
+
+async function loadProfile(user) {
+  const { data, error } = await supabaseClient
+    .from("amora_profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    showMessage(profileMessage, error.message);
+    return;
+  }
+
+  if (data) {
+    document.getElementById("profileName").value =
+      data.display_name || "";
+
+    document.getElementById("profileAge").value =
+      data.age || "";
+
+    document.getElementById("profileLocation").value =
+      data.location || "";
+
+    document.getElementById("profileBio").value =
+      data.bio || "";
+  }
+}
+
+/* =================================
+   LOGOUT
+================================= */
+
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showMessage(profileMessage, error.message);
+    return;
+  }
+
+  showAuth();
+  document.getElementById("profileForm").reset();
+  clearMessage(profileMessage);
+});
+
+/* =================================
+   RESTORE EXISTING LOGIN SESSION
+================================= */
+
+async function initializeAMORA() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    showMessage(authMessage, error.message);
+    return;
+  }
+
+  if (data.session) {
+    showProfile(data.session.user);
+    await loadProfile(data.session.user);
+  }
+}
+
+initializeAMORA();
+
 </script>
+
 </body>
 </html>
-
-
