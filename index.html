@@ -94,45 +94,126 @@ These are fictional demonstration profiles, not real members.
 </footer>
 
 <script>
-const people=[
-{name:"Daniel",age:32,country:"United Kingdom",goal:"Serious relationship",emoji:"👨🏻"},
-{name:"Sophia",age:28,country:"Canada",goal:"Marriage",emoji:"👩🏻"},
-{name:"Michael",age:35,country:"United States",goal:"Serious relationship",emoji:"👨🏽"},
-{name:"Amara",age:27,country:"Uganda",goal:"Marriage",emoji:"👩🏾"},
-{name:"Lucas",age:30,country:"Germany",goal:"Friendship",emoji:"👨🏼"},
-{name:"Isabella",age:29,country:"Italy",goal:"Serious relationship",emoji:"👩🏼"}
+
+// AMORA DISCOVERY SYSTEM
+
+// Virtual AI companion profiles
+const virtualProfiles = [
+  {
+    name:"Daniel",
+    age:32,
+    country:"United Kingdom",
+    goal:"Serious relationship",
+    emoji:"👨🏻",
+    type:"AI"
+  },
+  {
+    name:"Sophia",
+    age:28,
+    country:"Canada",
+    goal:"Marriage",
+    emoji:"👩🏻",
+    type:"AI"
+  },
+  {
+    name:"Michael",
+    age:35,
+    country:"United States",
+    goal:"Serious relationship",
+    emoji:"👨🏽",
+    type:"AI"
+  },
+  {
+    name:"Amara",
+    age:27,
+    country:"Uganda",
+    goal:"Marriage",
+    emoji:"👩🏾",
+    type:"AI"
+  },
+  {
+    name:"Lucas",
+    age:30,
+    country:"Germany",
+    goal:"Friendship",
+    emoji:"👨🏼",
+    type:"AI"
+  },
+  {
+    name:"Isabella",
+    age:29,
+    country:"Italy",
+    goal:"Serious relationship",
+    emoji:"👩🏼",
+    type:"AI"
+  }
 ];
 
+// Actual registered members will be loaded from Supabase
+let realMembers = [];
+
 function showProfiles(){
-const country=document.getElementById("country").value.toLowerCase();
-const goal=document.getElementById("goal").value;
-const results=people.filter(p=>
-p.country.toLowerCase().includes(country)&&
-(!goal||p.goal===goal)
-);
-document.getElementById("profiles").innerHTML=results.map((p,i)=>`
-<div class="profile">
-<div class="photo">${p.emoji}</div>
-<div class="details">
-<h3>${p.name}, ${p.age}</h3>
-<p>🌍 ${p.country}</p>
-<p>❤️ ${p.goal}</p>
-<button class="like" onclick="likeProfile('${p.name}')">♡ Like</button>
-</div>
-</div>`).join("")||"<p>No profiles found.</p>";
+
+  const country =
+    document.getElementById("country").value.toLowerCase();
+
+  const goal =
+    document.getElementById("goal").value;
+
+  const allProfiles = [
+    ...realMembers,
+    ...virtualProfiles
+  ];
+
+  const results = allProfiles.filter(p =>
+    p.country.toLowerCase().includes(country) &&
+    (!goal || p.goal === goal)
+  );
+
+  document.getElementById("profiles").innerHTML =
+    results.map((p, index) => `
+      <div class="profile">
+        <div class="photo">${p.emoji || "👤"}</div>
+        <div class="details">
+          <h3>${p.name}, ${p.age}</h3>
+          <p>🌍 ${p.country}</p>
+          <p>❤️ ${p.goal}</p>
+          <p style="color:#8d2852;font-size:12px">
+            ${p.type === "AI"
+              ? "AI Companion"
+              : "Verified Member"}
+          </p>
+          <button class="like"
+            onclick="likeProfile(${index})">
+            ♡ View Connection
+          </button>
+        </div>
+      </div>
+    `).join("") || "<p>No profiles found.</p>";
+
+  window.amoraDisplayedProfiles = results;
 }
-function likeProfile(name){
-alert("You liked the fictional demonstration profile of "+name+". Real matching will be added later.");
+
+function likeProfile(index){
+
+  const profile =
+    window.amoraDisplayedProfiles[index];
+
+  if(!profile) return;
+
+  if(profile.type === "AI"){
+    alert("This is an AI companion. AI conversations will be connected next.");
+  } else {
+    alert("Member profile selected. Real messaging will be connected through Supabase.");
+  }
 }
-document.getElementById("country").addEventListener("input",showProfiles);
-document.getElementById("goal").addEventListener("change",showProfiles);
-document.getElementById("joinForm").addEventListener("submit",function(e){
-e.preventDefault();
-document.getElementById("message").textContent="Thank you! The registration demonstration works. Real account registration will be added in a later stage.";
-this.reset();
-});
+
+document.getElementById("country")
+  .addEventListener("input",showProfiles);
+
+document.getElementById("goal")
+  .addEventListener("change",showProfiles);
+
 showProfiles();
-</script>
-</body>
-</html>
+
 
