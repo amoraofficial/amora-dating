@@ -434,12 +434,6 @@ async function initializeAMORA() {
 
 initializeAMORA();
 
-</script>
-  <button class="secondary" id="backToProfile">
-  Back to My Profile
-</button>
-  
-
 /* =================================
    AMORA MEMBER DISCOVERY
 ================================= */
@@ -453,28 +447,20 @@ const memberList =
 const discoveryMessage =
   document.getElementById("discoveryMessage");
 
-// Open discovery page
 document.getElementById("openDiscovery")
 .addEventListener("click", async function() {
-
   profileSection.classList.add("hidden");
   discoverySection.classList.remove("hidden");
-
   await displayMembers();
 });
 
-// Return to member profile
 document.getElementById("backToProfile")
 .addEventListener("click", function() {
-
   discoverySection.classList.add("hidden");
   profileSection.classList.remove("hidden");
-
 });
 
-// Load members from Supabase
 async function displayMembers() {
-
   memberList.replaceChildren();
   clearMessage(discoveryMessage);
 
@@ -484,10 +470,7 @@ async function displayMembers() {
     await supabaseClient.auth.getUser();
 
   if (userError || !user) {
-    showMessage(
-      discoveryMessage,
-      "Please log in to discover members."
-    );
+    showMessage(discoveryMessage, "Please log in first.");
     return;
   }
 
@@ -500,13 +483,8 @@ async function displayMembers() {
   const minAge = document.getElementById("minAge").value;
   const maxAge = document.getElementById("maxAge").value;
 
-  if (minAge !== "") {
-    query = query.gte("age", Number(minAge));
-  }
-
-  if (maxAge !== "") {
-    query = query.lte("age", Number(maxAge));
-  }
+  if (minAge !== "") query = query.gte("age", Number(minAge));
+  if (maxAge !== "") query = query.lte("age", Number(maxAge));
 
   const { data, error } = await query;
 
@@ -521,25 +499,17 @@ async function displayMembers() {
     .getElementById("memberSearch")
     .value.trim().toLowerCase();
 
-  const members = (data || []).filter(member => {
-
-    const name = (member.display_name || "").toLowerCase();
-    const location = (member.location || "").toLowerCase();
-
-    return name.includes(searchTerm) ||
-           location.includes(searchTerm);
-  });
+  const members = (data || []).filter(member =>
+    (member.display_name || "").toLowerCase().includes(searchTerm) ||
+    (member.location || "").toLowerCase().includes(searchTerm)
+  );
 
   if (members.length === 0) {
-    showMessage(
-      discoveryMessage,
-      "No other members found yet. Invite someone to join AMORA!"
-    );
+    showMessage(discoveryMessage, "No other members found yet.");
     return;
   }
 
   members.forEach(member => {
-
     const card = document.createElement("div");
     card.className = "card";
 
@@ -547,29 +517,20 @@ async function displayMembers() {
     name.textContent = member.display_name || "AMORA Member";
 
     const age = document.createElement("p");
-    age.textContent = member.age
-      ? "Age: " + member.age
-      : "Age not provided";
+    age.textContent = member.age ? "Age: " + member.age : "Age not provided";
 
     const location = document.createElement("p");
-    location.textContent =
-      "Location: " + (member.location || "Not specified");
+    location.textContent = "Location: " + (member.location || "Not specified");
 
     const bio = document.createElement("p");
-    bio.textContent =
-      member.bio || "This member has not added a biography yet.";
+    bio.textContent = member.bio || "No biography added yet.";
 
     card.append(name, age, location, bio);
     memberList.appendChild(card);
-
   });
-
 }
 
-// Search members
 document.getElementById("searchMembers")
 .addEventListener("click", displayMembers);
 
-
-</body>
-</html>
+</script>
