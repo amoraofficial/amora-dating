@@ -164,6 +164,41 @@
       Logout
     </button>
   </section>
+  
+<section class="card hidden" id="discoverySection">
+  <h2>Discover Members ❤️</h2>
+  <p>Meet interesting people from around the world.</p>
+
+  <input
+    id="memberSearch"
+    type="text"
+    placeholder="Search by name or country"
+  >
+
+  <div style="display:flex;gap:10px;">
+    <input
+      id="minAge"
+      type="number"
+      min="18"
+      placeholder="Minimum age"
+    >
+    <input
+      id="maxAge"
+      type="number"
+      min="18"
+      placeholder="Maximum age"
+    >
+  </div>
+
+  <button id="searchMembers">
+    Search Members
+  </button>
+
+  <div id="memberList"></div>
+
+  <div id="discoveryMessage" class="message hidden"></div>
+</section>
+
 </main>
 
 <footer>
