@@ -227,10 +227,23 @@ console.log("AMORA Supabase connected!");
   '<p id="amora-test">Testing Supabase...</p>'
 );
 
-supabaseClient.auth.getSession().then(({ error }) => {
-  document.getElementById("amora-test").textContent =
-    error ? "Supabase connection failed" :
-    "AMORA Supabase connection initialized!";
+const status = document.getElementById("amora-test");
+
+supabaseClient.auth.getSession()
+.then(({ data, error }) => {
+
+    if (error) {
+        status.textContent =
+        "Error: " + error.message;
+    } else {
+        status.textContent =
+        "Supabase client initialized successfully!";
+    }
+
+})
+.catch(error => {
+    status.textContent =
+    "Connection error: " + error.message;
 });
 </script>
 </body>
