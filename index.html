@@ -170,7 +170,45 @@ function renderMembers(members){const grid=document.getElementById("memberGrid")
 function applyMemberFilters(shouldRender=true){const search=document.getElementById("searchMember").value.trim().toLowerCase(),range=document.getElementById("ageFilter").value;const filtered=allMembers.filter(m=>{const match=(m.display_name||"").toLowerCase().includes(search)||(m.location||"").toLowerCase().includes(search);let ageOK=true;if(range!=="all"){const[min,max]=range.split("-").map(Number);ageOK=Number(m.age)>=min&&Number(m.age)<=max;}return match&&ageOK;});if(shouldRender)return renderMembers(filtered);return filtered;}
 function applyFilters(){applyMemberFilters(true);}
 document.getElementById("searchMember").addEventListener("input",applyFilters);document.getElementById("ageFilter").addEventListener("change",applyFilters);
-function likeMember(id){try{const liked=JSON.parse(localStorage.getItem("amora_likes")||"[]");if(!liked.includes(id))liked.push(id);localStorage.setItem("amora_likes",JSON.stringify(liked));alert("Like noted on this device. Member notifications are not enabled yet.");}catch(e){alert("Like could not be saved on this device.");}}
+async function likeMember(id) {
+  try {
+    const { data: { user }, error: userError } =
+      await supabase.auth.getUser();
+
+    if (userError || !user) {
+      alert("Please log in before liking a member.");
+      return;
+    }
+
+    if (user.id === id) {
+      alert("You cannot like your own profile.");
+      return;
+    }
+
+    const { error } = await supabase
+      .from("likes")
+      .insert({
+        user_one: user.id,
+        user_two: id
+      });
+
+    if (error) {
+      if (error.code === "23505") {
+        alert("You have already liked this member.");
+        return;
+      }
+
+      throw error;
+    }
+
+    alert("Like sent successfully! ❤️");
+
+  } catch (error) {
+    console.error("AMORA like error:", error);
+    alert("Like could not be sent. Please try again.");
+  }
+}
+
 function viewMember(id){const m=allMembers.find(x=>x.id===id);if(!m)return;alert("AMORA MEMBER PROFILE\n\n"+(m.display_name||"AMORA Member")+(m.age?", "+m.age:"")+"\n"+(m.location||"")+"\n\n"+(m.bio||"No bio added.")+"\n\n"+(onlineMemberIds.has(m.id)?"Online now":formatLastSeen(m.last_seen_at)));}
 
 async function initializeAMORA(){updateNavigation();if(!db)return;try{const{data,error}=await db.auth.getSession();if(error)throw error;currentUser=data.session?data.session.user:null;updateNavigation();if(currentUser){try{await ensureProfileExists();await loadMyProfile();await startPresence();}catch(err){console.error("AMORA initialization:",err.message);}}}catch(err){console.error("AMORA session initialization:",err.message);}
