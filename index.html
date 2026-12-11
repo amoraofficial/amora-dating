@@ -127,21 +127,25 @@ footer{background:#281638;color:#fff;text-align:center;padding:28px 15px;margin-
 
 <script>
 // AMORA SUPABASE CONFIGURATION
-// Keep the project URL below. Replace the placeholder key with your
-// Supabase project's publishable key (or legacy anon public key).
-// NEVER put a service_role or secret key in this browser file.
+// A Supabase publishable key is intended for browser use.
+// Never put a service_role or secret key in this file.
 const SUPABASE_URL = "https://ijpluzbktngurookrgfz.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
 
+// FIX: Do not compare the real key to itself as a placeholder.
+// That comparison was causing db to remain null and showing the
+// "AMORA needs your Supabase public key" message.
 let db = null;
 let currentUser = null;
 let currentProfile = null;
 let allMembers = [];
 
-const KEY_PLACEHOLDER = "sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
-const supabaseConfigured = SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== KEY_PLACEHOLDER;
+const supabaseConfigured =
+  Boolean(SUPABASE_URL) &&
+  Boolean(SUPABASE_ANON_KEY) &&
+  Boolean(window.supabase && window.supabase.createClient);
 
-if (supabaseConfigured && window.supabase) {
+if (supabaseConfigured) {
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }
 
@@ -173,12 +177,11 @@ function updateNavigation() {
 }
 function requireDatabase(statusId) {
   if (db) return true;
-  showStatus(statusId, "AMORA needs your Supabase public key. Add it in the SUPABASE_ANON_KEY setting near the bottom of index.html, then commit the file.", true);
+  showStatus(statusId, "AMORA could not connect to Supabase. Check that the Supabase JavaScript library loaded and that the project URL and publishable key are correct.", true);
   return false;
 }
 
-// Registration: creates an Auth account. Profile row is created after
-// confirmation/login so it works with Supabase email-confirmation settings.
+// Registration
 document.getElementById("registerForm").addEventListener("submit", async event => {
   event.preventDefault();
   clearStatus("registerStatus");
@@ -213,7 +216,6 @@ document.getElementById("registerForm").addEventListener("submit", async event =
       showPage("discover");
     } else {
       showStatus("registerStatus", "Registration submitted. Check your email for the confirmation link. After confirming, return here and log in. Your profile details will be saved when you first log in.");
-      // Details remain in the form until confirmation/login.
     }
   } catch (err) {
     showStatus("registerStatus", err.message || "Registration failed. Please try again.", true);
@@ -270,8 +272,7 @@ async function resetPassword() {
   } catch(err) { showStatus("loginStatus",err.message,true); }
 }
 
-// Create a public profile row from registration metadata on first login.
-// Table expected: amora_public_profiles(id, display_name, age, location, bio, updated_at).
+// Profile row is created from Auth metadata on first login.
 async function ensureProfileExists() {
   if (!db || !currentUser) return;
   const {data,error} = await db.from("amora_public_profiles")
@@ -351,13 +352,12 @@ document.getElementById("profileForm").addEventListener("submit", async event =>
   finally { button.disabled = false; button.textContent = "Save Profile"; }
 });
 
-// Discover profiles. RLS must permit authenticated members to SELECT public
-// profile fields. Do not expose email addresses or private Auth user data.
+// Member discovery. RLS must permit authenticated members to SELECT public fields.
 async function loadMembers() {
   const grid = document.getElementById("memberGrid");
   clearStatus("discoverStatus");
   if (!db) {
-    grid.innerHTML = '<div class="empty">Add your Supabase public key to activate member discovery.</div>';
+    grid.innerHTML = '<div class="empty">AMORA could not connect to Supabase. Check the project URL and publishable key.</div>';
     return;
   }
   if (!currentUser) {
@@ -429,9 +429,7 @@ function applyFilters() {
 document.getElementById("searchMember").addEventListener("input",applyFilters);
 document.getElementById("ageFilter").addEventListener("change",applyFilters);
 
-// These are front-end demonstration actions only. They are not saved to the
-// database and do not send messages. A real likes/messaging feature needs
-// dedicated tables, RLS policies and abuse-reporting controls.
+// Demonstration-only actions; likes are stored on this device and do not notify members.
 function likeMember(id) {
   const liked = JSON.parse(localStorage.getItem("amora_likes") || "[]");
   if (!liked.includes(id)) liked.push(id);
@@ -442,20 +440,18 @@ function viewMember(id) {
   const member = allMembers.find(item => item.id === id);
   if (!member) return;
   alert(
-    "AMORA MEMBER PROFILE\\n\\n" +
+    "AMORA MEMBER PROFILE\n\n" +
     (member.display_name || "AMORA Member") +
     (member.age ? ", " + member.age : "") +
-    "\\n" + (member.location || "") +
-    "\\n\\n" + (member.bio || "No bio added.")
+    "\n" + (member.location || "") +
+    "\n\n" + (member.bio || "No bio added.")
   );
 }
 
-// Restore an existing Supabase session when the page opens.
+// Restore an existing Supabase session.
 async function initializeAMORA() {
-  if (!db) {
-    updateNavigation();
-    return;
-  }
+  updateNavigation();
+  if (!db) return;
   try {
     const {data,error} = await db.auth.getSession();
     if (error) throw error;
