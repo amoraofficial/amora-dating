@@ -131,14 +131,14 @@ footer{background:#281638;color:#fff;text-align:center;padding:28px 15px;margin-
 // Supabase project's publishable key (or legacy anon public key).
 // NEVER put a service_role or secret key in this browser file.
 const SUPABASE_URL = "https://ijpluzbktngurookrgfz.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
 
 let db = null;
 let currentUser = null;
 let currentProfile = null;
 let allMembers = [];
 
-const KEY_PLACEHOLDER = "sb_publishable_zWZNL2a8-q9qy7uvgyBWqQ_rnNYgE2e";
+const KEY_PLACEHOLDER = "PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY_HERE";
 const supabaseConfigured = SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== KEY_PLACEHOLDER;
 
 if (supabaseConfigured && window.supabase) {
@@ -361,7 +361,7 @@ async function loadMembers() {
     return;
   }
   if (!currentUser) {
-    grid.innerHTML = '<div class="empty">Please <span class="small-link" onclick="showPage(\\'login\\')">log in</span> to discover AMORA members.</div>';
+    grid.innerHTML = '<div class="empty">Please log in to discover AMORA members. Use the Login button in the menu above.</div>';
     return;
   }
   grid.innerHTML = '<div class="empty">Loading members...</div>';
